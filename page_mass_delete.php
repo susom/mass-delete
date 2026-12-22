@@ -20,7 +20,6 @@ $view = isset($_GET['view']) ? htmlspecialchars($_GET['view'], ENT_QUOTES) : "na
             <div class="col">
                 <form method="POST" class="delete_records">
                 <input type="hidden" name="result" value="delete" >
-                <input type="hidden" name="group_id" value="<?= $module->group_id ?>">
                 <input type="hidden" name="mode" value="<?= $view ?>">
                 <?php if($hasArms): ?>
                     <div class="form-group">
