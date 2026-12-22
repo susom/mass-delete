@@ -50,9 +50,13 @@ class MassDelete extends \ExternalModules\AbstractExternalModule
 	}
 
 	public function setGroupId() {
-		if ( !empty( \REDCap::getGroupNames() ) && !empty($this->my_rights['group_id']) ) {
+		$this->group_id = null;
+		if ( !empty($this->my_rights['group_id']) ) {
 			$this->group_id = $this->my_rights['group_id'];
-			$this->notes['dag_filter'] = "Filtering records for your group: " . \REDCap::getGroupNames(FALSE, $this->group_id);
+			$groupName = \REDCap::getGroupNames(FALSE, $this->group_id);
+			if (!empty($groupName)) {
+				$this->notes['dag_filter'] = "Filtering records for your group: " . htmlspecialchars($groupName, ENT_QUOTES, 'UTF-8');
+			}
 		}
 	}
 
@@ -133,8 +137,11 @@ class MassDelete extends \ExternalModules\AbstractExternalModule
 	public function fetchRecords($arm_id, $dag = null){
 		global $Proj;
 
-		// Get all records
-		$records = \Records::getRecordList($Proj->project_id, $dag, false, false, $arm_id );
+		// Ignore any caller-supplied $dag and always enforce the authenticated user's actual DAG.
+		$this->setGroupId();
+
+		// Get all records scoped to the caller's DAG
+		$records = \Records::getRecordList($Proj->project_id, $this->group_id, false, false, $arm_id );
 		$records = array_values($records);
 		$records = array_chunk($records, 1000);
 

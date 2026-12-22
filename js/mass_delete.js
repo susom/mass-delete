@@ -2,7 +2,6 @@ $(function() {
     'use strict';
 
         var arm_id;
-        var group_id;
         var selection;
         var record_list;
 
@@ -11,7 +10,6 @@ $(function() {
 
         // A $( document ).ready() block.
         $( document ).ready(function() {    
-            group_id = $('input[name="group_id"]').val();
 
             //  input validation on change: accept only comma - or return separated values
             txtarea_custom_list.on('change keyup paste', function(){
@@ -158,8 +156,7 @@ $(function() {
                 url: Stanford_MassDelete.requestHandlerUrl + '&type=triggerFetchRecords',
                 dataType: 'json',
                 data: {
-                    arm_id: arm_id,
-                    group_id: group_id
+                    arm_id: arm_id
                 },
                 success: function(data) {
                     renderRecordList(data.records);
